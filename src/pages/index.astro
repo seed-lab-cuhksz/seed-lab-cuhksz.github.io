@@ -2,6 +2,7 @@
 import BaseLayout from "../components/BaseLayout.astro";
 import SeedLogo from "../components/SeedLogo.astro";
 import SeedGarden from "../components/SeedGarden.astro";
+import VisitorCounter from "../components/VisitorCounter.astro";
 import { site } from "../data/site";
 ---
 
@@ -63,6 +64,10 @@ import { site } from "../data/site";
             <span aria-hidden="true">↗</span>
           </a>
         </div>
+
+        <div class="home-counter mt-6 text-[11px] text-[#8b918d]">
+          <VisitorCounter />
+        </div>
       </div>
     </div>
   </section>
@@ -83,6 +88,7 @@ import { site } from "../data/site";
   .home-link span { color: #77964b; transition: transform .22s ease; }
   .home-link:hover { border-color: #77964b; color: #77964b; }
   .home-link:hover span { transform: translate(2px, -2px); }
+  .home-counter :global(.visitor-counter__number) { max-height: .9rem; }
   @media (max-width: 1180px) and (min-width: 1024px) { .parent-intro { font-size: 12.8px; line-height: 1.72; } }
   @media (max-width: 1023px) {
     .home-stage { overflow: visible; }
