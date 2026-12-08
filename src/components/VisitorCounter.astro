@@ -1,0 +1,93 @@
+---
+interface Props {
+  hidden?: boolean;
+}
+
+const { hidden = false } = Astro.props;
+const counterId = "seed-lab-cuhksz.github.io";
+---
+
+<div class:list={["visitor-counter", hidden && "visitor-counter--hidden"]} aria-hidden={hidden ? "true" : undefined}>
+  <a
+    href={`https://counter.gratis/?language=en&ID=${counterId}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="visitor-counter__link"
+    tabindex={hidden ? -1 : undefined}
+    aria-label={hidden ? undefined : "查看 SEED Lab 网站访问统计"}
+  >
+    <img
+      src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+      id={`cg_${counterId}`}
+      alt={hidden ? "" : "SEED Lab visitor count"}
+      title={hidden ? undefined : "Visitor Statistics"}
+      class="visitor-counter__number"
+    />
+    {!hidden && <span class="visitor-counter__label">visits · and growing 🌱</span>}
+    <noscript>
+      <img
+        src={`https://besucherzaehler.gratis/counter.php?ID=${counterId}&STYLE=0`}
+        alt={hidden ? "" : "SEED Lab visitor count"}
+        title={hidden ? undefined : "Visitor Statistics"}
+      />
+    </noscript>
+  </a>
+</div>
+
+<script is:inline define:vars={{ counterId }}>
+  (() => {
+    const image = document.getElementById(`cg_${counterId}`);
+    if (!(image instanceof HTMLImageElement)) return;
+    image.src =
+      `https://besucherzaehler.gratis/counter.php?ID=${encodeURIComponent(counterId)}&STYLE=0` +
+      '&LANG=' + encodeURIComponent(navigator.language) +
+      '&RES=' + screen.width + 'x' + screen.height +
+      '&REF=' + encodeURIComponent(document.referrer) +
+      '&LOC=' + encodeURIComponent(location.href) +
+      '&NAVI=' + encodeURIComponent(navigator.userAgent);
+  })();
+</script>
+
+<style>
+  .visitor-counter {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .visitor-counter__link {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .visitor-counter__number {
+    display: block;
+    max-height: 1rem;
+    width: auto;
+  }
+
+  .visitor-counter__label {
+    white-space: nowrap;
+  }
+
+  .visitor-counter__link:hover .visitor-counter__label {
+    color: #6f9244;
+  }
+
+  .visitor-counter--hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .visitor-counter--hidden .visitor-counter__number {
+    width: 1px;
+    height: 1px;
+  }
+</style>

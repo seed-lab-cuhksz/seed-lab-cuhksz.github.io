@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import VisitorCounter from "./VisitorCounter.astro";
 
 const year = new Date().getFullYear();
 const hasEmail = Boolean(site.email);
@@ -44,9 +45,12 @@ const quickLinks = [
   </div>
 
   <div class="border-t border-slate-200">
-    <div class="container-page flex flex-col gap-1 py-4 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+    <div class="container-page flex flex-col gap-2 py-4 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between">
       <p>© {year} {site.name}</p>
-      <p>香港中文大学（深圳）</p>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <VisitorCounter />
+        <p>香港中文大学（深圳）</p>
+      </div>
     </div>
   </div>
 </footer>
